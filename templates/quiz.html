@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="min-h-screen bg-gray-900 text-white py-20">
+    <div class="max-w-4xl mx-auto px-6">
+        <div class="flex justify-between items-center bg-red-600 text-white px-6 py-3 rounded-xl shadow-lg mb-6">
+
+    <h2 class="font-semibold text-lg">
+        {{ quiz.title }}
+    </h2>
+
+    <div class="text-xl font-bold">
+        Time Left:
+        <span id="timer"></span>
+    </div>
+
+</div>
+        <div class="bg-white/10 backdrop-blur-lg border border-white/20
+                    rounded-2xl shadow-xl p-8">
+
+            <h2 class="text-xl font-semibold mb-4">
+                Question {{ current_number }} of {{ total_questions }}
+            </h2>
+
+            <h3 class="text-lg font-bold mb-6">
+                {{ question.question_text }}
+            </h3>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% for option in options %}
+                <label class="block border border-white/20 p-3 mb-3 rounded-lg hover:bg-white/10 cursor-pointer">
+                    <input type="radio" name="option" value="{{ option.id }}" class="mr-2">
+                    {{ option.option_text }}
+                </label>
+                {% endfor %}
+
+                <div class="flex justify-center gap-6 mt-6">
+                    {% if previous_question %}
+                    <a href="{% url 'attempt_quiz' quiz.id previous_question %}"
+                       class="bg-gray-600 px-6 py-2 rounded-lg hover:bg-gray-700">
+                       ← Previous
+                    </a>
+                    {% endif %}
+
+                    {% if not is_last %}
+                    <button type="submit"
+                            class="bg-indigo-600 px-6 py-2 rounded-lg hover:bg-indigo-700">
+                        Next →
+                    </button>
+                    {% else %}
+                    <button type="submit"
+                            class="bg-green-600 px-6 py-2 rounded-lg hover:bg-green-700">
+                        Submit Quiz
+                    </button>
+                    {% endif %}
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        let totalSeconds = {{ remaining_time }};
+        const timerDisplay = document.getElementById("timer");
+        const quizForm = document.getElementById("quizForm");
+
+        function updateTimer() {
+
+            let minutes = Math.floor(totalSeconds / 60);
+            let seconds = totalSeconds % 60;
+
+            seconds = seconds < 10 ? "0" + seconds : seconds;
+
+            timerDisplay.textContent = minutes + ":" + seconds;
+
+            // Red color when less than 1 minute
+            if (totalSeconds <= 60) {
+                timerDisplay.classList.add("text-yellow-300");
+            }
+
+            if (totalSeconds <= 0) {
+                clearInterval(timerInterval);
+                alert("Time is up! Submitting quiz...");
+                quizForm.submit();
+            }
+
+            totalSeconds--;
+        }
+
+        updateTimer();
+        const timerInterval = setInterval(updateTimer, 1000);
+
+    });
+</script>
+
+{% endblock %}

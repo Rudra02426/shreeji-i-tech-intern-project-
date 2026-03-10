@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="min-h-screen bg-gray-900 text-white py-20">
+
+    <div class="max-w-5xl mx-auto px-6">
+
+        <h2 class="text-4xl font-bold mb-10 text-center">
+            Leaderboard
+        </h2>
+
+        <div class="bg-white/10 backdrop-blur-lg border border-white/20
+                    rounded-2xl shadow-xl overflow-hidden">
+
+            <table class="w-full text-left">
+
+                <thead class="bg-indigo-600 text-white">
+                    <tr>
+                        <th class="p-4">Rank</th>
+                        <th>Name</th>
+                        <th>Quiz</th>
+                        <th>Score</th>
+                        <th>Time</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for result in results %}
+                    <tr class="border-b border-white/10 hover:bg-white/5 transition">
+
+                        <td class="p-4 font-semibold">
+                            {{ forloop.counter }}
+                        </td>
+
+                        <td>{{ result.user.username }}</td>
+                        <td>{{ result.quiz.title }}</td>
+                        <td>{{ result.score }}</td>
+                        <td>{{ result.time_taken }} sec</td>
+                        <td> 
+                            <a href="{% url 'view_result' result.id %}" class="bg-indigo-600 px-3 py-1 rounded text-white hover:bg-indigo-700">
+                                View Result
+                            </a>
+                        </td>
+
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="p-6 text-center text-gray-400">
+                            No quiz attempts yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="min-h-screen bg-gray-900 text-white py-20">
+    <div class="max-w-4xl mx-auto px-6">
+
+        <div class="bg-white/10 backdrop-blur-lg border border-white/20
+                    rounded-2xl shadow-xl p-8">
+
+            <h2 class="text-3xl font-bold mb-4 text-center">
+                Your Result
+            </h2>
+
+            <h3 class="text-center text-xl mb-8">
+                Score: {{ result.score }} / {{ detailed_results|length }}
+            </h3>
+
+            {% for item in detailed_results %}
+            <div class="mb-6 border-b border-white/10 pb-4">
+
+                <p class="font-semibold">
+                    Q{{ forloop.counter }}: {{ item.question.question_text }}
+                </p>
+
+                <p>
+                    Your Answer:
+                    <span class="{% if item.is_correct %}text-green-400{% else %}text-red-400{% endif %}">
+                        {{ item.selected.option_text }}
+                    </span>
+                </p>
+
+                {% if not item.is_correct %}
+                <p class="text-green-400">
+                    Correct Answer: {{ item.correct.option_text }}
+                </p>
+                {% endif %}
+
+            </div>
+            {% endfor %}
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

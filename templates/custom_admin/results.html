@@ -1,0 +1,89 @@
+{% extends 'custom_admin/base.html' %}
+{% block content %}
+
+<h2 class="text-2xl font-bold text-white mb-8">
+    Leaderboard
+</h2>
+
+<div class="overflow-hidden rounded-xl shadow">
+
+    <table class="w-full text-left text-white">
+
+        <thead class="bg-gray-900 text-gray-200">
+            <tr>
+                <th class="p-4">Rank</th>
+                <th>Username</th>
+                <th>Quiz</th>
+                <th>Score</th>
+                <th>Time Taken</th>
+            </tr>
+        </thead>
+
+        <tbody class="bg-gray-800 divide-y divide-gray-700">
+
+            {% for result in ranked_results %}
+            <tr class="hover:bg-gray-700 transition">
+
+                <td class="p-4 font-bold text-yellow-400">
+                    #{{ result.rank }}
+                </td>
+
+                <td>{{ result.username }}</td>
+
+                <td>{{ result.quiz }}</td>
+
+                <td class="text-green-400 font-semibold">
+                    {{ result.score }}
+                </td>
+
+                <td>
+                    {{ result.time_taken }} sec
+                </td>
+
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="p-6 text-center text-gray-400">
+                    No results available.
+                </td>
+            </tr>
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+<div class="flex justify-center items-center gap-3 mt-6 text-white">
+
+{% if results.has_previous %}
+<a href="?page=1"
+class="bg-gray-700 hover:bg-gray-600 px-3 py-1 rounded">
+First
+</a>
+
+<a href="?page={{ results.previous_page_number }}"
+class="bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded">
+Previous
+</a>
+{% endif %}
+
+<span class="px-3 py-1 bg-gray-800 rounded">
+Page {{ results.number }} of {{ results.paginator.num_pages }}
+</span>
+
+{% if results.has_next %}
+<a href="?page={{ results.next_page_number }}"
+class="bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded">
+Next
+</a>
+
+<a href="?page={{ results.paginator.num_pages }}"
+class="bg-gray-700 hover:bg-gray-600 px-3 py-1 rounded">
+Last
+</a>
+{% endif %}
+
+</div>
+
+</div>
+
+{% endblock %}

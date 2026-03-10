@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="min-h-screen flex items-center justify-center bg-gray-900 text-white">
+
+    <div class="bg-gray-800 p-10 rounded-2xl shadow-2xl text-center w-[500px]">
+
+        <h1 class="text-3xl font-bold text-green-400 mb-4">
+            🎉 Congratulations!
+        </h1>
+
+        <p class="text-lg mb-6">
+            You have completed the quiz successfully.
+        </p>
+
+        <div class="text-4xl font-bold mb-6">
+            Result: {{ result.score }} / {{ quiz.total_marks }}
+        </div>
+
+        <div class="text-lg mb-6">
+            Score Percentage: {{ percentage|floatformat:2 }}%
+        </div>
+
+        {% if percentage >= 80 %}
+            <p class="text-green-400 mb-4">
+                🔥 Excellent Performance! Ready for next level?
+            </p>
+        {% elif percentage >= 50 %}
+            <p class="text-yellow-400 mb-4">
+                👍 Good Job! Try next level?
+            </p>
+        {% else %}
+            <p class="text-red-400 mb-4">
+                💡 Easy quiz? Want to try again?
+            </p>
+        {% endif %}
+
+        <div class="flex justify-center gap-4 mt-6">
+
+            <a href="{% url 'category_list' %}"
+               class="bg-indigo-600 px-6 py-3 rounded-lg hover:bg-indigo-700 transition">
+                Try Next Level
+            </a>
+
+            <a href="{% url 'leaderboard'  %}" class="bg-gray-600 px-6 py-3 rounded-lg hover:bg-gray-700 transition">
+                View Leaderboard
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

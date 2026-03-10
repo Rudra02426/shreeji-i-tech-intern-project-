@@ -1,0 +1,96 @@
+{% extends "custom_admin/base.html" %}
+{% block content %}
+
+<h2 class="text-2xl font-bold text-white mb-8">User Answers</h2>
+<form method="GET" class="mb-6">
+
+<select name="user" onchange="this.form.submit()" class="p-3 rounded bg-gray-700 text-white">
+
+    <option value="">All Users</option>
+
+        {% for user in users %}
+        <option value="{{ user.id }}"
+            {% if user.id|stringformat:"s" == selected_user_id %}
+                selected
+            {% endif %}
+        >
+            {{ user.username }}
+        </option>
+        {% endfor %}
+
+</select>
+
+</form>
+
+<div class="bg-gray-800 rounded-2xl shadow-xl p-6 overflow-x-auto">
+
+    <table class="min-w-full text-sm text-left text-white">
+        <thead class="bg-gray-700 text-gray-300 uppercase text-xs">
+            <tr>
+                <th class="px-4 py-3">User</th>
+                <th class="px-4 py-3">Quiz</th>
+                <th class="px-4 py-3">Question</th>
+                <th class="px-4 py-3">Selected Option</th>
+                <th class="px-4 py-3">Correct?</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for answer in useranswers %}
+            <tr class="border-b border-gray-700 hover:bg-gray-700 transition">
+                <td class="px-4 py-3">{{ answer.user.username }}</td>
+                <td class="px-4 py-3">{{ answer.quiz.title }}</td>
+                <td class="px-4 py-3">{{ answer.question.question_text|truncatechars:40 }}</td>
+                <td class="px-4 py-3">{{ answer.selected_option.option_text }}</td>
+                <td class="px-4 py-3">
+                    {% if answer.is_correct %}
+                        <span class="text-green-400 font-semibold">✔ Correct</span>
+                    {% else %}
+                        <span class="text-red-400 font-semibold">✘ Wrong</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="text-center py-6 text-gray-400">
+                    No user answers found.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+<div class="flex justify-center items-center gap-3 mt-6 text-white">
+
+{% if useranswers.has_previous %}
+<a href="?page=1"
+class="bg-gray-700 hover:bg-gray-600 px-3 py-1 rounded">
+First
+</a>
+
+<a href="?page={{ useranswers.previous_page_number }}"
+class="bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded">
+Previous
+</a>
+{% endif %}
+
+<span class="px-3 py-1 bg-gray-800 rounded">
+Page {{ useranswers.number }} of {{ useranswers.paginator.num_pages }}
+</span>
+
+{% if useranswers.has_next %}
+<a href="?page={{ useranswers.next_page_number }}"
+class="bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded">
+Next
+</a>
+
+<a href="?page={{ useranswers.paginator.num_pages }}"
+class="bg-gray-700 hover:bg-gray-600 px-3 py-1 rounded">
+Last
+</a>
+{% endif %}
+
+</div>
+
+
+</div>
+
+{% endblock %}

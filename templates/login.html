@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="min-h-screen flex items-center justify-center relative
+            bg-no-repeat bg-cover bg-center"
+     style="background-image: url('{% static "images/home.png" %}');">
+
+    <!-- Overlay -->
+    <div class="absolute inset-0 bg-black/70"></div>
+
+    <!-- Card -->
+    <div class="relative z-10 backdrop-blur-lg bg-white/10
+                border border-white/20
+                p-10 rounded-2xl shadow-2xl w-full max-w-md text-white">
+
+        <h2 class="text-3xl font-bold text-center mb-8">
+            Login to PYQUIZ
+        </h2>
+
+        <form method="POST">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.GET.next }}">
+
+
+            <div class="mb-5">
+                <label class="block mb-2">Email</label>
+                <input type="email" name="email"
+                       class="w-full bg-white/20 border border-white/30
+                              rounded-lg px-4 py-2 focus:outline-none
+                              focus:ring-2 focus:ring-indigo-500 text-white">
+            </div>
+
+            <div class="mb-6">
+                <label class="block mb-2">Password</label>
+                <input type="password" name="password"
+                       class="w-full bg-white/20 border border-white/30
+                              rounded-lg px-4 py-2 focus:outline-none
+                              focus:ring-2 focus:ring-indigo-500 text-white">
+            </div>
+
+            <button type="submit"
+                    class="w-full bg-indigo-600 py-3 rounded-lg
+                           hover:bg-indigo-500 shadow-lg transition">
+                Login
+            </button>
+        </form>
+
+        <p class="text-center mt-6 text-sm">
+            Don't have an account? 
+            <a href="{% url 'register' %}"
+               class="text-indigo-400 font-semibold hover:underline">
+                Create Now
+            </a>
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

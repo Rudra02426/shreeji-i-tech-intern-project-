@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="min-h-screen flex items-center justify-center text-white relative
+            bg-no-repeat bg-cover bg-center"
+     style="background-image: url('{% static "images/home.png" %}');">
+
+    <div class="absolute inset-0 bg-black bg-opacity-70"></div>
+
+    <div class="relative z-10 text-center">
+        <h1 class="text-5xl font-bold mb-6">
+            Welcome to PYQUIZ
+        </h1>
+
+        <p class="mb-6 text-lg">
+            Test your skills. Compete. Rank on leaderboard.
+        </p>
+
+        <a href="{% url 'category_list' %}"
+           class="bg-indigo-600 px-6 py-3 rounded-lg font-semibold hover:bg-indigo-700">
+           Start Now
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

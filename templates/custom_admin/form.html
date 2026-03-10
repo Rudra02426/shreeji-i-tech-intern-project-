@@ -1,0 +1,72 @@
+{% extends "custom_admin/base.html" %}
+{% block content %}
+
+<div class="max-w-3xl mx-auto">
+
+    <h2 class="text-2xl font-bold text-white mb-8">
+        {{ page_title }}
+    </h2>
+
+    <form method="POST"
+          class="bg-gray-800 p-8 rounded-2xl shadow-xl space-y-6">
+
+        {% csrf_token %}
+
+        {% for field in form %}
+
+        <div class="space-y-2">
+
+        {% if field.field.widget.input_type == "checkbox" %}
+
+            <div class="flex items-center gap-3">
+                {{ field }}
+                <label class="text-gray-300 font-medium">
+                    {{ field.label }}
+                </label>
+            </div>
+
+        {% else %}
+
+            <label class="block text-sm font-medium text-gray-300">
+                {{ field.label }}
+            </label>
+
+            {{ field }}
+
+        {% endif %}
+
+        {% if field.help_text %}
+            <p class="text-xs text-gray-400">
+                {{ field.help_text }}
+            </p>
+        {% endif %}
+
+        {% for error in field.errors %}
+            <p class="text-red-400 text-sm">
+                {{ error }}
+            </p>
+        {% endfor %}
+
+    </div>
+
+{% endfor %}
+
+        <div class="flex gap-4 pt-4">
+
+            <button type="submit"
+                class="bg-blue-600 hover:bg-blue-700 transition px-6 py-2 rounded-lg text-white font-semibold shadow-md">
+                Save
+            </button>
+
+            <a href="{{ cancel_url }}"
+               class="bg-gray-600 hover:bg-gray-700 transition px-6 py-2 rounded-lg text-white font-semibold shadow-md">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

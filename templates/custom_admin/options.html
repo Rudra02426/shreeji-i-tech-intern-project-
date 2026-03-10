@@ -1,0 +1,98 @@
+{% extends 'custom_admin/base.html' %}
+{% block content %}
+
+<h2 class="text-2xl font-bold text-white mb-6">Options Management</h2>
+
+<!-- Quiz Filter -->
+<form method="GET" class="mb-6">
+    <select name="quiz"
+            onchange="this.form.submit()"
+            class="p-3 rounded bg-gray-700 text-white">
+
+        <option value="">Select Quiz</option>
+
+        {% for quiz in quizzes %}
+            <option value="{{ quiz.id }}"
+                {% if quiz.id == selected_quiz_id %}
+                    selected
+            {% endif %}
+            >
+                {{ quiz.title }}
+            </option>
+        {% endfor %}
+
+    </select>
+</form>
+
+{% if questions %}
+
+<div class="overflow-hidden rounded-xl shadow">
+
+    <table class="w-full text-left text-white">
+
+        <thead class="bg-gray-900 text-gray-200">
+            <tr>
+                <th class="p-4">Q.No</th>
+                <th>Question</th>
+                <th>Option No</th>
+                <th>Option Text</th>
+                <th>Correct</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody class="bg-gray-800 divide-y divide-gray-700">
+
+            {% for question in questions %}
+                {% for option in question.option_set.all %}
+                <tr class="hover:bg-gray-700 transition">
+
+                    <td class="p-4">
+                        {{ forloop.parentloop.counter }}
+                    </td>
+
+                    <td>
+                        {{ question.question_text|truncatechars:60 }}
+                    </td>
+
+                    <td>
+                        Option {{ forloop.counter }}
+                    </td>
+
+                    <td>
+                        {{ option.option_text }}
+                    </td>
+
+                    <td>
+                        {% if option.is_correct %}
+                            <span class="text-green-400 font-semibold">✔</span>
+                        {% else %}
+                            —
+                        {% endif %}
+                    </td>
+
+                    <td class="space-x-2">
+                        <a href="{% url 'edit_option' option.id %}"
+                           class="inline-block bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded text-sm">
+                            Edit
+                        </a>
+
+                        <a href="{% url 'delete_option' option.id %}"
+                           class="inline-block bg-red-600 hover:bg-red-700 px-3 py-1 rounded text-sm">
+                            Delete
+                        </a>
+                    </td>
+
+                </tr>
+                {% endfor %}
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endif %}
+
+{% endblock %}

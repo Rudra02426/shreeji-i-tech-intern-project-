@@ -1,0 +1,68 @@
+{% extends 'custom_admin/base.html' %}
+{% block content %}
+
+<div class="flex justify-between items-center mb-6">
+    <h2 class="text-2xl font-bold text-white">Quizzes</h2>
+
+    <a href="{% url 'add_quiz' %}"
+       class="bg-indigo-600 hover:bg-indigo-700 px-4 py-2 rounded-lg text-white text-sm shadow">
+        + Add Quiz
+    </a>
+</div>
+
+<div class="overflow-hidden rounded-xl shadow">
+    <table class="w-full text-left text-white">
+
+        <thead class="bg-gray-900 text-gray-200">
+            <tr>
+                <th class="p-4">Title</th>
+                <th>Category</th>
+                <th>Total Marks</th>
+                <th>Duration</th>
+                <th>Status</th>
+                <th class="text-center">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody class="bg-gray-800 divide-y divide-gray-700">
+
+            {% for quiz in quizzes %}
+            <tr class="hover:bg-gray-700 transition">
+                <td class="p-4">{{ quiz.title }}</td>
+                <td>{{ quiz.category.name }}</td>
+                <td>{{ quiz.total_marks }}</td>
+                <td>{{ quiz.duration }} min</td>
+
+                <td>
+                    {% if quiz.is_active %}
+                        <span class="text-green-400 font-semibold">Active</span>
+                    {% else %}
+                        <span class="text-red-400 font-semibold">Inactive</span>
+                    {% endif %}
+                </td>
+
+                <td class="text-center space-x-2">
+                    <a href="{% url 'edit_quiz' quiz.id %}"
+                       class="bg-blue-600 hover:bg-blue-700 px-3 py-1 rounded text-sm">
+                        Edit
+                    </a>
+
+                    <a href="{% url 'delete_quiz' quiz.id %}"
+                       class="bg-red-600 hover:bg-red-700 px-3 py-1 rounded text-sm">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="p-6 text-center text-gray-400">
+                    No quizzes available.
+                </td>
+            </tr>
+            {% endfor %}
+
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
